@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Particle Playground</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="stage"></canvas>
+
+  <header class="hud hud-top">
+    <h1>Particle&nbsp;Playground</h1>
+    <p class="hint">Move the mouse to stir the field · click anywhere to burst</p>
+  </header>
+
+  <aside class="hud panel" id="panel">
+    <div class="group" role="group" aria-label="Interaction mode">
+      <span class="label">Mode</span>
+      <div class="seg" id="modes">
+        <button data-mode="attract" class="active">Attract</button>
+        <button data-mode="repel">Repel</button>
+        <button data-mode="orbit">Orbit</button>
+        <button data-mode="gravity">Gravity</button>
+      </div>
+    </div>
+
+    <div class="group">
+      <span class="label">Particles <output id="countOut">220</output></span>
+      <input type="range" id="count" min="50" max="800" value="220" />
+    </div>
+
+    <div class="group">
+      <span class="label">Force <output id="forceOut">1.0×</output></span>
+      <input type="range" id="force" min="2" max="30" value="10" />
+    </div>
+
+    <div class="group">
+      <span class="label">Palette</span>
+      <div class="seg" id="palettes">
+        <button data-pal="neon" class="active">Neon</button>
+        <button data-pal="ember">Ember</button>
+        <button data-pal="ocean">Ocean</button>
+        <button data-pal="mono">Mono</button>
+      </div>
+    </div>
+
+    <div class="group toggles">
+      <label><input type="checkbox" id="trails" checked /> Trails</label>
+      <label><input type="checkbox" id="links" checked /> Links</label>
+      <button id="reset" class="ghost">Reset</button>
+    </div>
+  </aside>
+
+  <button id="panelToggle" class="hud ghost" aria-label="Toggle controls">⚙</button>
+
+  <script src="script.js"></script>
+</body>
+</html>
